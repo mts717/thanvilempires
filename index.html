@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือเกม Anvil Empires ฉบับสมบูรณ์ (พร้อมไอคอน & ภาพประกอบธีมยุคกลาง)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #12100e;
+            --bg-card: #1c1916;
+            --bg-card-hover: #24201c;
+            --bg-accent: #2b241c;
+            --gold: #d4a359;
+            --gold-light: #f0c987;
+            --emerald: #4f8a65;
+            --emerald-light: #9ce0b5;
+            --crimson: #a83232;
+            --royal-blue: #3a6ea5;
+            --text-main: #e8e2d9;
+            --text-muted: #a39a8e;
+            --border-color: #383129;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            background-image: radial-gradient(circle at top, #241f1a 0%, #12100e 65%);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(18,16,14,0.88) 0%, rgba(18,16,14,0.98) 100%),
+                        repeating-linear-gradient(45deg, #1b1815 0px, #1b1815 10px, #151210 10px, #151210 20px);
+            border-bottom: 2px solid var(--gold);
+            padding: 3rem 1.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-emblem {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 1rem;
+            filter: drop-shadow(0 4px 12px rgba(212, 163, 89, 0.35));
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: rgba(212, 163, 89, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 0.25rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.85rem;
+        }
+
+        h1 {
+            font-family: 'Cinzel', 'Sarabun', serif;
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            max-width: 820px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Sticky Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(18, 16, 14, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.45rem;
+            justify-content: flex-start;
+        }
+
+        @media (min-width: 1220px) {
+            .nav-container {
+                justify-content: center;
+            }
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: var(--bg-accent);
+        }
+
+        .nav-btn.new-highlight {
+            border-color: var(--emerald);
+            background: rgba(79, 138, 101, 0.22);
+            color: var(--emerald-light);
+        }
+
+        .nav-btn.new-highlight svg {
+            stroke: var(--emerald-light);
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            max-width: 1180px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .search-box {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.9rem 1.25rem;
+            border-radius: 8px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box:focus {
+            border-color: var(--gold);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1180px;
+            margin: 2rem auto 4rem;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        /* Section Cards */
+        section.guide-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+            scroll-margin-top: 75px;
+        }
+
+        section.guide-card.featured-new {
+            border: 1px solid var(--emerald);
+            box-shadow: 0 8px 28px rgba(79, 138, 101, 0.18);
+        }
+
+        /* Illustrated Section Banner */
+        .section-banner {
+            height: 125px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .section-banner svg.banner-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .banner-overlay {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .section-icon-medallion {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #2f2820, #14110e);
+            border: 2px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.7), inset 0 0 10px rgba(212,163,89,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-icon-medallion svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .card-body {
+            padding: 1.75rem 2rem 2rem;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ep-tag {
+            background: var(--gold);
+            color: #12100e;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 0.35rem;
+        }
+
+        .ep-tag.tag-new {
+            background: var(--emerald);
+            color: #ffffff;
+        }
+
+        h2 {
+            font-size: 1.48rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+        }
+
+        .source-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .yt-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: #2b1818;
+            border: 1px solid #6b2929;
+            color: #ff9e9e;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .yt-link:hover {
+            background: #472020;
+            color: #fff;
+        }
+
+        h3 {
+            color: var(--gold);
+            font-size: 1.15rem;
+            margin: 1.35rem 0 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* Grid layouts inside cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: rgba(18, 16, 14, 0.65);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--gold);
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+
+        .info-box.new-box {
+            border-left-color: var(--emerald);
+        }
+
+        .info-box h4 {
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box.new-box h4 {
+            color: var(--emerald-light);
+        }
+
+        .info-box h4 svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        ul, ol {
+            padding-left: 1.35rem;
+            color: var(--text-main);
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        kbd {
+            background: #2f2a24;
+            border: 1px solid #52493f;
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            padding: 0.1rem 0.4rem;
+            font-family: monospace;
+            font-size: 0.88em;
+            color: var(--gold-light);
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.94rem;
+        }
+
+        th {
+            background: #28231d;
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.72rem 1rem;
+            border-bottom: 1px solid #2a2520;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(212, 163, 89, 0.04);
+        }
+
+        .item-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 700;
+        }
+
+        .item-cell svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Temp Gauge visual */
+        .temp-badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+        .t-10 { background: #263d52; color: #8ec5fc; }
+        .t-25 { background: #2b4c3f; color: #84fab0; }
+        .t-40 { background: #5c4322; color: #f6d365; }
+        .t-55 { background: #632822; color: #ff9a9e; }
+
+        /* Alert / Tip Box */
+        .tip-box {
+            background: rgba(212, 163, 89, 0.08);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-top: 1.25rem;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-start;
+        }
+
+        .tip-box.emerald-tip {
+            background: rgba(79, 138, 101, 0.1);
+            border-color: var(--emerald);
+        }
+
+        .tip-box svg.tip-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tip-box strong {
+            color: var(--gold-light);
+        }
+
+        /* Faction Mini Badges */
+        .faction-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+
+        .faction-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #2f2820, #161310);
+            border: 2px solid var(--gold);
+            color: var(--gold-light);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), inset 0 0 8px rgba(212, 163, 89, 0.25);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.25s ease;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #backToTop:hover {
+            background: var(--gold);
+            color: #12100e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(212, 163, 89, 0.45);
+        }
+
+        #backToTop svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 640px) {
+            .section-banner {
+                height: auto;
+                padding: 1.25rem;
+            }
+            .card-body {
+                padding: 1.25rem;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- Custom Medieval Anvil & Crossed Swords SVG Emblem -->
+    <svg class="hero-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#1c1814" stroke="#d4a359" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="40" stroke="#d4a359" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- Crossed Swords -->
+        <path d="M26 24L74 72M74 24L26 72" stroke="#a39a8e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M22 28L30 20M78 28L70 20" stroke="#d4a359" stroke-width="3" stroke-linecap="round"/>
+        <!-- Anvil Silhouette -->
+        <path d="M28 52H72L66 62H58L62 74H38L42 62H34L28 52Z" fill="#d4a359" stroke="#12100e" stroke-width="1.5"/>
+        <path d="M22 47H78C78 50 75 52 72 52H28C24 52 22 49 22 47Z" fill="#f0c987"/>
+        <!-- Spark -->
+        <path d="M50 32L52 38L58 40L52 42L50 48L48 42L42 40L48 38L50 32Z" fill="#f0c987"/>
+    </svg>
+
+    <div class="badge-top">MEDIEVAL SANDBOX MMO GUIDE • ฉบับสมบูรณ์ที่สุด (รวมข้อมูล 38 คลิป)</div>
+    <h1>ANVIL EMPIRES: สารานุกรมคู่มือผู้เล่นฉบับภาษาไทย</h1>
+    <p>รวบรวมและสังเคราะห์องค์ความรู้ทั้งหมดจากช่อง <strong>Freerk Holtes</strong> และ <strong>Hucker's Hideout</strong> (อัปเดตล่าสุดถึง War 21 / Pre-Alpha 2026) ครอบคลุมระบบแผนที่และเงื่อนไขชนะสงคราม การเลือกเมืองและระบบยศในเมือง การหาเงิน Silver การบริหารกระเป๋าและคลัง การขุดแร่และคราฟต์ขั้นสูง การตกปลาบนเรือ การล่าสัตว์ ไปจนถึงสงครามชิงวัตถุศักดิ์สิทธิ์ (Relic) และตีปราสาท</p>
+
+    <div class="faction-bar">
+        <span class="faction-pill" style="border-color:#a83232; color:#ff9e9e;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#a83232"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            The Remnants (สีแดง)
+        </span>
+        <span class="faction-pill" style="border-color:#4f8a65; color:#9ce0b5;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#4f8a65"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            The Ancients (สีเขียว)
+        </span>
+        <span class="faction-pill" style="border-color:#3a6ea5; color:#9cc9ff;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#3a6ea5"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            The Pagans (สีน้ำเงิน)
+        </span>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <a href="#sec-map" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            1. แผนที่ & เงื่อนไขชนะ
+        </a>
+        <a href="#sec-town" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg>
+            2. เมือง ยศ & คลังเก็บของ
+        </a>
+        <a href="#sec-silver" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+            3. หาเงิน & ระบบกระเป๋า
+        </a>
+        <a href="#sec-gather" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 4l6 6-10 10H4v-6L14 4z"/></svg>
+            4. เก็บของ ขุดแร่ & ทองสัมฤทธิ์
+        </a>
+        <a href="#sec-tier3" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M19.07 4.93l-2.83 2.83M22 12h-4M6 16h12l2 4H4l2-4z"/></svg>
+            5. คราฟต์ขั้นสูง (T3 & ตีเหล็ก)
+        </a>
+        <a href="#sec-hunt" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+            6. ล่าสัตว์ & เลี้ยงไก่
+        </a>
+        <a href="#sec-fish" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="15" cy="12" r="1.5"/></svg>
+            7. ตกปลา & ทำอาหาร
+        </a>
+        <a href="#sec-war" class="nav-btn new-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            8. สงคราม Relic & ตีปราสาท
+        </a>
+    </div>
+</nav>
+
+<div class="search-wrapper">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาข้อมูลทั้ง 8 หมวด... เช่น เงื่อนไขชนะ, ยศในเมือง, หาเงิน Silver, Rosin Tier 3, หนังหนา, ตกปลา, ปล่องไฟ, Relic, ตีเหล็ก 3 ดาว">
+</div>
+
+<main id="contentContainer">
+
+    <!-- 1. MAP & VICTORY CONDITIONS -->
+    <section id="sec-map" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgMap" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#1a2421"/>
+                        <stop offset="50%" stop-color="#222b26"/>
+                        <stop offset="100%" stop-color="#181c1a"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgMap)"/>
+                <!-- Stylized Topographic Contour Lines & Compass Rose -->
+                <path d="M0 95 Q 300 40, 600 85 T 1200 60" fill="none" stroke="#4f8a65" stroke-opacity="0.25" stroke-width="2"/>
+                <path d="M0 115 Q 350 70, 700 105 T 1200 90" fill="none" stroke="#d4a359" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <g transform="translate(1060, 65)" opacity="0.22">
+                    <circle r="52" stroke="#d4a359" stroke-width="2" fill="none"/>
+                    <polygon points="0,-46 10,-10 46,0 10,10 0,46 -10,10 -46,0 -10,-10" fill="#d4a359"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: var(--emerald);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                        <line x1="8" y1="2" x2="8" y2="18"/>
+                        <line x1="16" y1="6" x2="16" y2="22"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 1 • แผนที่โลกและเป้าหมายสงคราม</span>
+                    <h2>ระบบแผนที่ (Map UI), ฤดูกาล และเงื่อนไขชนะสงคราม 3 รูปแบบ</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">ทำความเข้าใจภาพรวมของทวีป Calligo ระบบข่าวกรอง และเป้าหมายสูงสุดของฝ่าย</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=Lk-5Wr-HrNQ" target="_blank" class="yt-link">▶ How the Map Works</a>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        1. เงื่อนไขชนะสงคราม (Victory Conditions)
+                    </h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">สงครามแต่ละรอบ (Age) มีวิธีชนะ 3 แบบ แต่ละเงื่อนไขจะถูกพิชิตได้เพียงฝ่ายเดียวเท่านั้น:</p>
+                    <ul>
+                        <li><strong>⚔️ ชัยชนะทางการทหาร (Military Victory):</strong> บุกยึดเมือง (Towns) ของศัตรูให้ครบตามจำนวนที่กำหนด (เช่น 3 เมือง) <em>*หมายเหตุ: การยึดเมืองเดิมซ้ำจะไม่นับคะแนนเพิ่ม</em></li>
+                        <li><strong>🏺 ชัยชนะทางศาสนา (Religious Victory):</strong> ยึดครองและรักษาจุด <strong>Relic Sites</strong> บนแผนที่เพื่อสะสมค่าอิทธิพลทางศาสนา (Religious Influence) ให้ถึงเป้าหมาย</li>
+                        <li><strong>🏛️ ชัยชนะทางวัฒนธรรม (Cultural Victory):</strong> สร้างสิ่งปลูกสร้าง <strong>Temples (วิหาร)</strong> ภายในเมืองให้ครบตามจำนวนที่กำหนด และป้องกันไว้จนครบเวลาที่กำหนด</li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                        2. สัญลักษณ์สำคัญบนแผนที่ (<kbd>M</kbd>) และระบบข่าวกรอง
+                    </h4>
+                    <ul>
+                        <li><strong>เวลาและฤดูกาล:</strong> แสดงเวลาแบบ 24 ชม. และฤดูกาล (Winter / Len = ใบไม้ผลิ / Sumer = ร้อน / Harvest = ใบไม้ร่วง)</li>
+                        <li><strong>📡 การเชื่อมโยงข่าวกรอง (Intel Network):</strong> จุดสีแดง/น้ำเงินที่เคลื่อนไหวคือผู้เล่นจริง จะมองเห็นได้ก็ต่อเมื่อสร้างหอสังเกตการณ์ (Watchtowers / Campfires) เชื่อมต่อกันเป็นทอดๆ <em>(ยิ่งวางบนยอดเขาสูง ระยะมองเห็นยิ่งกว้างขึ้นในต้นทุนเท่าเดิม)</em></li>
+                        <li><strong>📍 จุดทรัพยากรพิเศษบนแผนที่:</strong>
+                            <ul>
+                                <li><em>รูปหมี / หมาป่าชั้นยอด:</em> จุดเกิดหมี (ล่าเอา Thick Pelt) และหมาป่าแดง</li>
+                                <li><em>รูปอีกา (Raven Deadwood Forest):</em> ป่าไม้ตายสำหรับหา <strong>Deadwood Planks</strong> และล่าอีกา (ดุร้าย)</li>
+                                <li><em>ปากถ้ำ (Cave Entrances):</em> ทางลงชั้นใต้ดิน <strong>Underworld</strong> ชั้น 1 ขุดแร่เหล็ก (Iron), ชั้น 2 ขุด <strong>Fire Clay</strong> และแร่หายาก (Rare Metals) รวมถึงบอสหมาป่ายักษ์ที่ดรอป <strong>Ancient Bones</strong></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tip-box emerald-tip">
+                <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><strong>ระบบปักหมุดสื่อสาร (Map Posts):</strong> ผู้เล่นสามารถสร้างหมุดข้อความแจ้งเตือนบนแผนที่ได้ (เช่น แจ้งตำแหน่งค่ายศัตรู) ผู้เล่นอื่นสามารถกด <strong>Upvote</strong> เพื่อยืดอายุหมุด หรือกด <strong>Downvote</strong> เพื่อลบหมุดเมื่อเคลียร์พื้นที่เสร็จแล้ว นอกจากนี้ยังเอาเมาส์ชี้ที่ไอคอนเมืองเพื่อเช็กจำนวนของในคลังสาธารณะ (Public Stockpile) ได้ทันที</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TOWNS, RANKS, HOUSES & STORAGE -->
+    <section id="sec-town" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgTown" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#261f18"/>
+                        <stop offset="50%" stop-color="#30261c"/>
+                        <stop offset="100%" stop-color="#1a1612"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgTown)"/>
+                <!-- Medieval Castle Battlements Silhouette -->
+                <path d="M880 130 V60 H900 V75 H920 V60 H940 V75 H960 V60 H980 V130 Z" fill="#d4a359" fill-opacity="0.16"/>
+                <path d="M990 130 V40 L1030 15 L1070 40 V130 Z" fill="#d4a359" fill-opacity="0.22"/>
+                <path d="M1080 130 V65 H1100 V80 H1120 V65 H1140 V80 H1160 V65 H1180 V130 Z" fill="#d4a359" fill-opacity="0.16"/>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#f0c987" stroke-width="2">
+                        <path d="M3 21h18M4 21V8l4-3 4 3v13M12 21V6l4-3 4 3v15M8 14v7M16 14v7"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 2 • ระบบเมือง ยศ ตระกูล และคลังเก็บของ</span>
+                    <h2>โครงสร้างเมือง ระบบยศ (Town Standing) การสร้างตระกูล (House) และคลังส่วนตัว</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">การบริหารจัดการในเมืองใหญ่ การเลื่อนยศทางการเมือง และการป้องกันทรัพย์สิน</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=i4SB8mguvkE" target="_blank" class="yt-link">▶ How Towns Work</a>
+                    <a href="https://www.youtube.com/watch?v=ez2wy1IYE9M" target="_blank" class="yt-link">▶ Pledge To Town</a>
+                    <a href="https://www.youtube.com/watch?v=cSFlX7Trs6I" target="_blank" class="yt-link">▶ Town Storage</a>
+                    <a href="https://www.youtube.com/watch?v=XgQ5UJ5Kaj0" target="_blank" class="yt-link">▶ Create a House</a>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                        1. อาคารหลัก 5 แห่งในเมือง
+                    </h4>
+                    <ul>
+                        <li><strong>🏰 Town Center / Keep:</strong> ศูนย์กลางเมือง จุดเกิด จุดฝากตัวละคร และเช่าคลังเก็บของ</li>
+                        <li><strong>⚒️ Town Workshop:</strong> โรงงานแปรรูปสำคัญ (แผ่นไม้, อิฐหิน, แท่งทองสัมฤทธิ์/เหล็ก, ฟอกหนัง, ตะปูทองแดง, เชือก, ปูน)</li>
+                        <li><strong>🪚 Town Crafting Area:</strong> ลานคราฟต์สาธารณะ มีครบทั้งโต๊ะคราฟต์ขั้นต้น/ขั้นสูง ทั่งตีเหล็ก โต๊ะซ่อม และจุดบรรจุถัง</li>
+                        <li><strong>🍺 Town Tavern:</strong> โรงเตี๊ยม ซื้ออาหารด้วย Silver และรับบัฟพิเศษเมื่อนั่งรวมกลุ่มกับเพื่อนร่วมฝ่าย</li>
+                        <li><strong>⚖️ Town Marketplace:</strong> ตลาดกลางประจำเมือง <em>(ตลาดและคลังของแต่ละเมืองแยกอิสระจากกัน ไม่เชื่อมถึงกัน ต้องขนส่งเอง)</em></li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        2. การสาบานตนและไต่เต้ายศในเมือง
+                    </h4>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem;">กด <kbd>E</kbd> ที่ Town Center → กด <strong>Pledge to Town (25 Silver)</strong> เพื่อรับสิทธิ์สร้างและโหวต:</p>
+                    <ol>
+                        <li><strong>Cottager:</strong> ยศเริ่มต้นหลังจ่าย 25 Silver</li>
+                        <li><strong>Serf:</strong> บริจาค 50 Silver เข้าคลังเมือง</li>
+                        <li><strong>Churl (Ceorl):</strong> ยศสูงสุดที่อัปเกรดได้ด้วยเงิน Silver</li>
+                        <li><strong>Thegn (ขุนนาง):</strong> ต้องได้จากการ <strong>โหวต</strong> ของคนในเมือง เปิดประตูที่ล็อกแบบ Thegn-locked และรื้อถอนสิ่งปลูกสร้างในเมืองได้</li>
+                        <li><strong>👑 Lord (เจ้าเมือง):</strong> ตำแหน่งสูงสุดจากการโหวต ควบคุมคลังเมืองและการบริหารทั้งหมด</li>
+                    </ol>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        3. การสร้างตระกูล (House) และการล็อกสิทธิ์
+                    </h4>
+                    <ul>
+                        <li>กด <kbd>F2</kbd> เพื่อสร้าง <strong>House (ตระกูล/แคลน)</strong> ตั้งชื่อและแท็กหน้าชื่อ พร้อมชวนเพื่อนหรือพันธมิตร (Ally)</li>
+                        <li><strong>🛡️ ป้องกันขโมย:</strong> ในเมืองมีผู้เล่นฝ่ายเดียวกันแอบขโมยของหรือเงิน Silver ได้เสมอ ให้กด <strong>Claim for House</strong> ที่พื้นที่ Homestead และตั้งค่าสิทธิ์ประตู/กล่องเป็น <em>Member</em> หรือ <em>Manager</em></li>
+                        <li><strong>🐎 การล็อกรถเข็นและม้า:</strong> กด Claim รถเข็นหรือม้าภายในเขตพื้นที่บ้านตัวเอง สิทธิ์การล็อกจะคงอยู่ 15 นาทีหลังลงจากรถ (สามารถคลิกซ้ายที่ปากม้าเพื่อผูกเชือกจูงให้เดินตามได้)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box emerald-tip">
+                <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <div>
+                    <strong>ระบบคลังเก็บของในเมือง (Private vs Family Storage) & การฝากม้า/รถเข็น:</strong>
+                    <br>• <strong>คลังส่วนตัว (Private Storage):</strong> ค่าเช่า 10-25 Silver (ต่ออายุวันละ 5-25 Silver) เก็บของที่ความทนทานไม่เต็มได้ และมีช่องอาหาร 5 ช่องสำหรับเลี้ยงตัวละครที่ฝากไว้ (ถ้าหมดเวลาเช่า ของจะเด้งเข้าคลังสาธารณะ)
+                    <br>• <strong>คลังตระกูล (Family/House Storage):</strong> ต้องสร้าง House (<kbd>F2</kbd>) ก่อนจึงจะเช่าได้ (~15 Silver) ช่องเก็บใหญ่กว่าคลังส่วนตัว
+                    <br>• <strong>เทคนิคเซฟความทนทานรถและม้า:</strong> กดปุ่ม <strong>Submit Vehicle</strong> เพื่อเก็บรถเข็น ม้า หรือลา เข้าคลังเมือง (ต้องเคลียร์ของในรถให้ว่างก่อน) ขณะอยู่ในคลัง ม้าจะไม่หิวตายและรถเข็นจะไม่เสื่อมสภาพ!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SILVER & INVENTORY MASTERY -->
+    <section id="sec-silver" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgSilver" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#1b2126"/>
+                        <stop offset="50%" stop-color="#232c33"/>
+                        <stop offset="100%" stop-color="#15191c"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgSilver)"/>
+                <!-- Stacked Silver Coins Graphic -->
+                <g transform="translate(1030, 35)" opacity="0.24">
+                    <ellipse cx="40" cy="60" rx="35" ry="12" fill="#a3b8cc"/>
+                    <ellipse cx="40" cy="48" rx="35" ry="12" fill="#c2d6e8"/>
+                    <ellipse cx="40" cy="36" rx="35" ry="12" fill="#e1effa"/>
+                    <ellipse cx="95" cy="68" rx="30" ry="10" fill="#d4a359"/>
+                    <ellipse cx="95" cy="58" rx="30" ry="10" fill="#f0c987"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: #9cc9ff;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#9cc9ff" stroke-width="2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0"/>
+                        <line x1="12" y1="6" x2="12" y2="18"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 3 • การหาเงิน Silver และเทคนิคจัดการกระเป๋า</span>
+                    <h2>วิธีหาเงิน Silver ตั้งแต่เริ่มเกม และคีย์ลัดจัดการ Inventory ขั้นสูง</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">เส้นทางการเงินในยุคกลางและการตั้งค่าปุ่มลัดเพื่อความคล่องตัวสูงสุด</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=jdVyzzKRC4U" target="_blank" class="yt-link">▶ How To Get Silver</a>
+                    <a href="https://www.youtube.com/watch?v=1wOSkt7MPjw" target="_blank" class="yt-link">▶ Bounty & Avatars</a>
+                    <a href="https://www.youtube.com/watch?v=zpf2eKjzM8E" target="_blank" class="yt-link">▶ Inventory (Basic)</a>
+                    <a href="https://www.youtube.com/watch?v=OOOO_BihXHc" target="_blank" class="yt-link">▶ Inventory (Advanced)</a>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+                        4 ช่องทางหาเงิน Silver ให้รวยไว
+                    </h4>
+                    <ol>
+                        <li><strong>🌿 โควต้าเก็บของประจำวัน (Daily Gathering Allotment):</strong> ทุกครั้งที่เก็บกิ่งไม้ เบอร์รี หรือหินเหล็กไฟตามพื้น ระบบจะสุ่มแจก Silver เข้ากระเป๋าทันที (จำกัดโควต้าประมาณ <strong>200–300 Silver ต่อวัน</strong>)</li>
+                        <li><strong>📜 ป้ายประกาศล่าค่าหัว (Bounty Board):</strong> รับเควสต์หน้า Town Keep เช่น ส่งเขี้ยวหมูป่า 1 อัน (80 Silver), ส่ง 3 เขี้ยว/เขากวาง (240 Silver) หรือส่งวัตถุศักดิ์สิทธิ์ Relic (300 Silver) <em>*สามารถกดถอนเงินรางวัลข้ามเมืองได้ที่ป้ายค่าหัวทุกเมือง!</em></li>
+                        <li><strong>📦 ส่งออเดอร์ด่วนในตลาด (Market Active Orders):</strong> เปิดดูแท็บ Active Orders ที่ตลาดเพื่อดูว่าผู้เล่นอื่นตั้งรับซื้ออะไร (เช่น หนังสัตว์ อาหารม้า พายเนื้อ) แล้วนำของไปกด Fulfill รับเงินสดทันที</li>
+                        <li><strong>💬 ตั้งขายเอง & ประกาศรับจ้างใน Alliance Chat:</strong> คลิกขวาไอเทมในกระเป๋าเพื่อตั้งราคาขายในตลาด หรือพิมพ์สอบถามในช่องแชต Alliance</li>
+                    </ol>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 16h8"/></svg>
+                        คีย์ลัดและการตั้งค่า Inventory ที่ต้องรู้
+                    </h4>
+                    <ul>
+                        <li><strong>⚡ ปิดระบบชักอาวุธอัตโนมัติ (แนะนำมาก!):</strong> เข้า Settings → Gameplay → ปิด <strong>Auto-arm equipped items</strong> เพราะการถืออาวุธ/ธนูในมือทำให้วิ่งช้าลงมาก การปิดไว้จะช่วยให้สลับอาวุธบนหลังได้โดยไม่เสียความเร็วตอนวิ่งหนีศัตรู</li>
+                        <li><strong>🖱️ <kbd>Alt</kbd> + คลิกซ้าย (เลือกเป้าหมายซ้อนทับ):</strong> ใช้เลือกเปิดกล่องหรือสิ่งปลูกสร้างที่วางซ้อนกันอยู่ (เช่น ตลาดวางติดกับ Town Center)</li>
+                        <li><strong>🎒 <kbd>Shift</kbd> + คลิกซ้าย:</strong> ย้ายไอเทมทั้งกอง (สูงสุด 30 ชิ้นต่อกองในกระเป๋า) / <strong><kbd>Alt</kbd> + คลิกขวา:</strong> ทิ้งของทั้งหมดในช่องลงพื้นอย่างรวดเร็ว</li>
+                        <li><strong>🔄 <kbd>Ctrl</kbd> + คลิกซ้ายที่ไอคอนตัวละคร:</strong> สลับไอเทมทั้งหมดในกระเป๋าระหว่างตัวละครปัจจุบันกับตัวละครที่ฝากไว้ใน Keep</li>
+                        <li><strong>🐎 ขนของขึ้นรถโดยไม่ต้องลง:</strong> ขณะขี่ม้าหรือเข็นรถ สามารถกด <kbd>E</kbd> เปิดคลังและย้ายของเข้า-ออกได้ทันที</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GATHERING, MINING & BRONZE -->
+    <section id="sec-gather" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgMine" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#1c2220"/>
+                        <stop offset="50%" stop-color="#222e29"/>
+                        <stop offset="100%" stop-color="#171a18"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgMine)"/>
+                <!-- Crystal Ore & Pickaxe Silhouette -->
+                <g transform="translate(1030, 25)" opacity="0.25">
+                    <polygon points="30,85 45,30 65,40 75,85" fill="#4f8a65"/>
+                    <polygon points="65,85 80,20 105,35 110,85" fill="#9ce0b5"/>
+                    <polygon points="15,85 22,50 40,55 42,85" fill="#d4a359"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: #d4a359;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#f0c987" stroke-width="2">
+                        <path d="M14.5 3.5L20.5 9.5M4 20L17 7M9 4C13 4 17 8 20 15"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 4 • ทรัพยากรพื้นฐาน การขุดแร่ และยุคทองสัมฤทธิ์</span>
+                    <h2>คู่มือเก็บทรัพยากร ตัดไม้ ขุดแร่ (Stone, Malachite, Cassiterite) และสร้างชุด Bronze</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">การก้าวข้ามจากเครื่องมือหิน (Flint) ไปสู่เครื่องมือทองสัมฤทธิ์ (Bronze)</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=bWHB9WMnNDk" target="_blank" class="yt-link">▶ Basic Resources</a>
+                    <a href="https://www.youtube.com/watch?v=jneCQPY_uOs" target="_blank" class="yt-link">▶ Flint Knife & Axe</a>
+                    <a href="https://www.youtube.com/watch?v=jju8rEG7tjw" target="_blank" class="yt-link">▶ Wood Planks</a>
+                    <a href="https://www.youtube.com/watch?v=WysRIkVA8KU" target="_blank" class="yt-link">▶ Mine Stone</a>
+                    <a href="https://www.youtube.com/watch?v=fFJk1qOHl_I" target="_blank" class="yt-link">▶ Mine Malachite</a>
+                    <a href="https://www.youtube.com/watch?v=5vJspZITMO8" target="_blank" class="yt-link">▶ Mine Cassiterite</a>
+                    <a href="https://www.youtube.com/watch?v=JDsb_CX4RZQ" target="_blank" class="yt-link">▶ Craft Bronze</a>
+                    <a href="https://www.youtube.com/watch?v=Dywp4xLmjNY" target="_blank" class="yt-link">▶ Bronze Tools</a>
+                    <a href="https://www.youtube.com/watch?v=jj6GgyRc1jA" target="_blank" class="yt-link">▶ Repair Items</a>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M12 2L4 12h5v8h6v-8h5L12 2z"/></svg>
+                        1. การเก็บของป่าและชนิดของไม้
+                    </h4>
+                    <ul>
+                        <li><strong>🖐️ ต้องเก็บด้วยมือเปล่า:</strong> การเก็บกิ่งไม้ พุ่มเบอร์รี (ได้ 1 Berry + 2 Fiber) และหินเหล็กไฟ ต้องเก็บช่องมือให้ว่าง</li>
+                        <li><strong>🪵 ผลผลิตจากต้นไม้แต่ละชนิด (แปรรูปใน Workshop + 1 Silver):</strong>
+                            <ul>
+                                <li><em>Mirland Beech:</em> ตัดง่ายสุด → ได้ <strong>4 Planks</strong></li>
+                                <li><em>Brier Spruce:</em> ตัดปานกลาง → ได้ <strong>4 Planks</strong></li>
+                                <li><em>North Astrian Pine:</em> ตัดยากสุด → ได้ <strong>5 Planks</strong></li>
+                            </ul>
+                        </li>
+                        <li><em>⚠️ ระวัง: ห้ามตัดไม้หรือขุดแร่ตอน Stamina ต่ำ เพราะความแรงจะลดลงและทำให้เครื่องมือพังเร็วขึ้น</em></li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+                        2. การขุดแร่ระดับเริ่มต้น (ใช้ Flint Pickaxe)
+                    </h4>
+                    <ul>
+                        <li><strong>🪨 ก้อนหิน (Stone Nodes):</strong> ได้ 3-4 <em>Stone Cutoffs</em> + 1-2 <em>Limestone</em> (3 Cutoffs + 1 Silver ใน Workshop = 3 Stone Bricks สำหรับสร้างบ่อน้ำ Well และอัปเกรดบ้าน)</li>
+                        <li><strong>🟢 แร่มาลาไคต์ (Malachite):</strong> หินสีเขียวอมฟ้า ได้ก้อนละ 1 Fragment ใช้ทำ <strong>Copper Nails (ตะปูทองแดง)</strong> (1 Malachite = 6 ตะปู) สำหรับซ่อมของทุกชนิดที่ Repair Bench และทำแผ่นไม้เสริมเหล็ก</li>
+                        <li><strong>⚪ แร่แคสซิเทอไรต์ (Cassiterite):</strong> จุดแร่รอบเหมืองบนแผนที่ <em>(จุดแร่สามารถย้ายตำแหน่งเกิดใหม่ได้เมื่อขุดจนหมด จึงไม่ควรสร้างกำแพงล้อมจุดแร่)</em></li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        3. การทำทองสัมฤทธิ์ (Bronze) & ประโยชน์
+                    </h4>
+                    <ul>
+                        <li><strong>🔥 สูตรหลอม:</strong> ใช้ <strong>3 Malachite + 3 Cassiterite</strong> (หลอมใน Workshop เสีย 2 Silver ได้ทันที หรือเผาใน Furnace 1 นาทีฟรี)</li>
+                        <li><strong>🔨 วิธีตีขึ้นรูป:</strong> นำ Bronze Ingot วางบน Stone Anvil ถือค้อนทุบเป็นใบมีด/หัวขวาน แล้วนำไปประกอบกับ <em>Wood Blank</em> ที่โต๊ะคราฟต์</li>
+                        <li><strong>✨ ปลดล็อกความสามารถใหม่:</strong>
+                            <ul>
+                                <li><em>Bronze Pickaxe:</em> ขุดแร่เหล็ก (Iron), ตะกั่ว (Lead), ถ่านหิน (Coal) และแร่หายากได้</li>
+                                <li><em>Bronze Spear:</em> ฆ่ากวางและหมูป่าใน 1 ที</li>
+                                <li><em>Bronze Knife:</em> แล่สัตว์เล็กแล้วได้ไขมันสัตว์เพิ่ม</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ADVANCED CRAFTING (TIER 3 ROSIN, LEATHER & SMITHING) -->
+    <section id="sec-tier3" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgForge" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#2b1712"/>
+                        <stop offset="50%" stop-color="#3d1e15"/>
+                        <stop offset="100%" stop-color="#1c120f"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgForge)"/>
+                <!-- Forge Flames & Sparks -->
+                <g transform="translate(1035, 20)" opacity="0.28">
+                    <path d="M45 95 C20 75, 25 45, 45 20 C50 40, 65 45, 60 25 C80 45, 75 80, 45 95 Z" fill="#ff7b54"/>
+                    <path d="M45 95 C32 82, 35 60, 45 45 C55 60, 58 82, 45 95 Z" fill="#f0c987"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: #ff9a9e;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff9a9e" stroke-width="2">
+                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 5 • การคราฟต์วัตถุดิบระดับสูง (Tier 3) และการตีเหล็ก</span>
+                    <h2>วิธีทำ Rosin Tier 3, หนังหนา Tanned Thick Leather Tier 3 และการชุบแข็งเหล็ก 3 ดาว</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">เทคนิคการคุมอุณหภูมิและเวลาเพื่อผลิตยุทโธปกรณ์ระดับ Masterwork</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=iO68llvRP2Q" target="_blank" class="yt-link">▶ Rosin Tier 3</a>
+                    <a href="https://www.youtube.com/watch?v=yWUNo1t9o8s" target="_blank" class="yt-link">▶ Tanned Leather T3</a>
+                    <a href="https://www.youtube.com/watch?v=EBowAemsbsU" target="_blank" class="yt-link">▶ Smithing Guide</a>
+                </div>
+            </div>
+
+            <p>การสร้างอาวุธและชุดเกราะระดับ Masterwork / Tier 3 ต้องอาศัยโครงสร้าง <strong>Heating Vat (ถังต้ม)</strong> ที่เชื่อมต่อกับ <strong>Bellows (เครื่องสูบลม)</strong> และ <strong>ม้าเดินปั่นเครื่อง (Horse-powered wheel)</strong> โดยมีสูตรควบคุมอุณหภูมิที่แตกต่างกันดังนี้:</p>
+
+            <div class="grid-2">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        สูตรทำ Rosin Tier 3 (ยางสนคุณภาพสูงสุด)
+                    </h4>
+                    <ol>
+                        <li><strong>วัตถุดิบตั้งต้น:</strong> ใช้มีดเหล็ก (Iron Knife) สับตอไม้เพื่อเก็บ <em>Crude Resin</em></li>
+                        <li><strong>เตรียมถังต้ม:</strong> เติมน้ำให้เต็ม <strong>5 ถัง</strong> และเปิดเครื่องสูบลม (Bellows)</li>
+                        <li><strong>🔥 เชื้อเพลิงเฉพาะทาง:</strong> ต้องใช้ <strong>Wood Planks (แผ่นไม้)</strong> เท่านั้น (ห้ามใช้กิ่งไม้หรือเส้นใย เพราะอุณหภูมิไม่ถึง)</li>
+                        <li><strong>⏱️ จังหวะเวลา:</strong> กดจุดไฟอุ่นน้ำให้เดือดก่อนจนเวลาแผ่นไม้ลดเหลือประมาณ <strong>49-50 วินาที</strong> จึงกดเริ่มต้ม Crude Resin (ใช้เวลา 2 นาที) เมื่อเสร็จให้รีบหยิบออกทันทีเพื่อป้องกันการต้มเกินเวลา</li>
+                    </ol>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>
+                        สูตรทำ Tanned Thick Leather Tier 3 (หนังหนาฟอกระดับ 3)
+                    </h4>
+                    <ol>
+                        <li><strong>วัตถุดิบตั้งต้น:</strong> ล่าหมี (Bear) เพื่อเอา <em>Thick Pelt</em> ไปตากบน Drying Rack จนได้ <em>Thick Leather</em></li>
+                        <li><strong>เตรียมถังต้ม:</strong> เติมน้ำให้เต็มและให้ม้าวิ่งปั่น Bellows ตลอดเวลาห้ามหยุด</li>
+                        <li><strong>🌿 เชื้อเพลิงเฉพาะทาง:</strong> ต้องใช้ <strong>Branches (กิ่งไม้)</strong> เท่านั้นเพื่อคุมอุณหภูมิให้พอดี</li>
+                        <li><strong>🌱 ขั้นตอนต้ม:</strong> ใส่กิ่งไม้ให้ฟองเดือดประมาณ 10 วินาที → ใส่ Thick Leather + <strong>เมล็ดพันธุ์พืช 2 เมล็ด (Seeds ชนิดใดก็ได้)</strong> → คอยเติมน้ำและกิ่งไม้เลี้ยงระดับไว้ตลอดจนเสร็จ</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                ตารางอุณหภูมิชุบแข็ง (Quenching) เพื่อสร้างชิ้นส่วนเหล็ก 3 ดาว (Tier 3)
+            </h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ประเภทชิ้นส่วน</th>
+                            <th>นำไปประกอบเป็นอาวุธ/เครื่องมือ</th>
+                            <th>อุณหภูมิกดปุ่ม Quench (ดูแถบความร้อนด้านซ้าย)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="item-cell">🗡️ Weapon Tip</span></td>
+                            <td>หัวหอก (Spear)</td>
+                            <td><span class="temp-badge t-10">10%</span> (ต่ำกว่าขอบล่างของไอคอนแท่งเหล็ก)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🔨 Tool Head</span></td>
+                            <td>มีดสั้น (Dagger), ค้อน (Hammer)</td>
+                            <td><span class="temp-badge t-25">25%</span> (ตรงขอบล่างของไอคอนแท่งเหล็กพอดี)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">⚔️ Sword Blade</span></td>
+                            <td>ใบดาบ (Sword)</td>
+                            <td><span class="temp-badge t-40">40%</span> (ขอบล่างของไอคอนแท่งเหล็กด้านบน)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🪓 Axe Head</span></td>
+                            <td>หัวขวาน (Axe), อีเต้อ (Pickaxe)</td>
+                            <td><span class="temp-badge t-55">55%</span> (สูงกว่าจุดกึ่งกลางเล็กน้อย)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. HUNTING & HUSBANDRY -->
+    <section id="sec-hunt" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgHunt" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#192118"/>
+                        <stop offset="50%" stop-color="#232e21"/>
+                        <stop offset="100%" stop-color="#151a14"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgHunt)"/>
+                <!-- Pine Forest & Bow Arc -->
+                <g transform="translate(1020, 20)" opacity="0.24">
+                    <polygon points="30,90 50,25 70,90" fill="#4f8a65"/>
+                    <polygon points="65,90 90,15 115,90" fill="#9ce0b5"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: var(--emerald);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2">
+                        <circle cx="12" cy="12" r="8"/>
+                        <line x1="12" y1="2" x2="12" y2="6"/>
+                        <line x1="12" y1="18" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="6" y2="12"/>
+                        <line x1="18" y1="12" x2="22" y2="12"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 6 • การล่าสัตว์ป่าและปศุสัตว์</span>
+                    <h2>คู่มือล่าสัตว์แต่ละชนิด การหาไขมันสัตว์ กระดูก ขนนก หนัง และการเลี้ยงไก่</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">ตารางทรัพยากรที่ได้จากสัตว์แต่ละชนิดและระบบการเลี้ยงสัตว์ในคอก</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=Y-FHs3zUpAo" target="_blank" class="yt-link">▶ Passive Animals</a>
+                    <a href="https://www.youtube.com/watch?v=EaLU69Y8dps" target="_blank" class="yt-link">▶ Aggressive Animals</a>
+                    <a href="https://www.youtube.com/watch?v=E_zTgELVSpI" target="_blank" class="yt-link">▶ Animal Fat</a>
+                    <a href="https://www.youtube.com/watch?v=9y1sN_VzRLc" target="_blank" class="yt-link">▶ Animal Bones</a>
+                    <a href="https://www.youtube.com/watch?v=COdWiFWUIY8" target="_blank" class="yt-link">▶ Feathers</a>
+                    <a href="https://www.youtube.com/watch?v=rXKCS27MTbs" target="_blank" class="yt-link">▶ Thin Leather</a>
+                    <a href="https://www.youtube.com/watch?v=YBN9VOQBfkU" target="_blank" class="yt-link">▶ Keeping Chickens</a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ชนิดสัตว์</th>
+                            <th>พฤติกรรม & วิธีล่า</th>
+                            <th>ทรัพยากรที่ได้ (เมื่อใช้มีดแล่)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="item-cell">🐔 ไก่ (Chicken)</span></td>
+                            <td>เชื่อง (Passive) วิ่งหนีเมื่อเข้าใกล้ ฆ่าง่ายด้วยมีด</td>
+                            <td>Common Meat, <strong>1 Feather (ขนนก)</strong>, <strong>1 Animal Fat (ไขมันสัตว์)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🐇 กระต่าย (Rabbit)</span></td>
+                            <td>เชื่อง (Passive) ย่องเข้าด้านหลังแล้วฟันด้วยมีด/ดาบ</td>
+                            <td>Common Meat, <strong>1 Animal Fat</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🦌 กวาง (Deer)</span></td>
+                            <td>เชื่อง (Passive) วิ่งหนีไว แนะนำใช้หอกปา (2 ทีสำหรับหอกหิน / 1 ทีสำหรับหอกสัมฤทธิ์)</td>
+                            <td>Deer Meat, Antler (เขากวางส่งเควสต์), Thin Pelt, Animal Fat</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🐗 หมูป่า (Boar)</span></td>
+                            <td>ดุร้าย (Aggressive) พุ่งชนเมื่อเข้าด้านหน้า ย่องเข้าด้านหลังหรือยกโล่กันแล้วฟันสวน</td>
+                            <td>Boar Meat, <strong>Thin Pelt (ทำ Thin Leather)</strong>, <strong>Boar Tusk (เขี้ยว)</strong>, Animal Fat</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🐺 หมาป่า (Wolf / Red Wolf)</span></td>
+                            <td>ดุร้ายมาก (Aggressive) ยกโล่รับการกัดแล้วฟันสวน (หมาป่าแดงดรอปหนังบางด้วย)</td>
+                            <td>Common Meat, <strong>2 Animal Bones (กระดูกสัตว์)</strong>, Animal Fat</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🐦‍⬛ อีกา (Raven)</span></td>
+                            <td>ดุร้าย อาศัยในป่า Deadwood Forest</td>
+                            <td><strong>2 Feathers (ขนนก)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🐻 หมี (Bear)</span></td>
+                            <td>ดุร้ายระดับสูง เกิดตามจุด Bear Den บนแผนที่</td>
+                            <td><strong>Thick Pelt</strong> (วัตถุดิบเดียวสำหรับทำเกราะหนังหนา Thick Leather)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        การฟอกหนัง (Thin Leather): จ่ายเงิน vs ตากแห้งฟรี
+                    </h4>
+                    <ul>
+                        <li><strong>💰 วิธีเร็ว (เสียเงิน):</strong> นำ Thin Pelt + <strong>3 Silver</strong> ไปแปรรูปที่ Town Workshop (ใช้เวลา 5 วินาที)</li>
+                        <li><strong>☀️ วิธีฟรี (ต้องมีพื้นที่):</strong> สร้าง <em>Drying Rack</em> ในพื้นที่ Wild Homestead แล้วนำหนังไปตากทิ้งไว้จนแห้งโดยไม่เสีย Silver</li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M12 22c4.97 0 9-3.58 9-8 0-4.5-4-11-9-11S3 9.5 3 14c0 4.42 4.03 8 9 8z"/></svg>
+                        การเลี้ยงไก่ในฟาร์ม (Keeping Chickens)
+                    </h4>
+                    <ul>
+                        <li>ล้อมรั้ว Farm Fence (ผู้เล่นกระโดดข้ามรั้วได้ด้วย <kbd>Spacebar</kbd>) สร้าง <em>Hen House</em> และ <em>Mill</em></li>
+                        <li>บดเมล็ดข้าวสาลี (2 Wheat Seeds = 5 Chicken Feed) ถืออาหารไก่ในมือเพื่อล่อไก่ป่าเข้าคอก ทุกเช้าไก่จะออก <strong>ไข่ 1 ฟอง + ขนนก 1 อัน</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FISHING & COOKING -->
+    <section id="sec-fish" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgFish" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#142229"/>
+                        <stop offset="50%" stop-color="#1a2f38"/>
+                        <stop offset="100%" stop-color="#121b20"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgFish)"/>
+                <!-- Ocean Waves & Fish Silhouette -->
+                <path d="M0 95 Q 150 75, 300 95 T 600 95 T 900 95 T 1200 95" fill="none" stroke="#3a6ea5" stroke-opacity="0.35" stroke-width="2.5"/>
+                <g transform="translate(1030, 42)" opacity="0.25">
+                    <path d="M10 25 Q 45 0, 80 25 Q 45 50, 10 25 Z" fill="#9cc9ff"/>
+                    <polygon points="80,25 100,10 100,40" fill="#9cc9ff"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: #9cc9ff;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#9cc9ff" stroke-width="2">
+                        <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/>
+                        <circle cx="15" cy="12" r="1.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 7 • การตกปลาบนเรือและโภชนาการ</span>
+                    <h2>ระบบตกปลา (War 21 Update), การบรรจุถังเสบียง และตารางสูตรอาหาร</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">การประมงทางทะเล การทำอาหารคุณภาพ 3 ดาว และค่าบัฟฟื้นฟูพลังทั้งหมด</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=wuzxrz4RlqA" target="_blank" class="yt-link">▶ How to Fish (War 21)</a>
+                    <a href="https://www.youtube.com/watch?v=1TXPwHqE-pk" target="_blank" class="yt-link">▶ Basic Cooking</a>
+                    <a href="https://www.youtube.com/watch?v=X9cytTuaEmw" target="_blank" class="yt-link">▶ How To Heal</a>
+                    <a href="https://www.youtube.com/watch?v=GqnX9fKjyq0" target="_blank" class="yt-link">▶ Cooking Guide</a>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"/></svg>
+                        1. คู่มือต่อเรือและตกปลา (Fishing & Boating)
+                    </h4>
+                    <ul>
+                        <li><strong>⛵ สร้างเรือเล็ก (Small Boat):</strong> กด <kbd>B</kbd> หมวด Vehicles สร้างบนชายหาด (ใช้ค้อน + Planks, Fiber, Animal Fat) <em>*การพายเรือใช้ระบบแยกไม้พายซ้าย-ขวา</em></li>
+                        <li><strong>🎣 วิธีตกปลา:</strong> ถือเบ็ด <em>Fishing Pole</em> มองหาวงน้ำกระเพื่อม (Fishy holes) กดคลิกขวาค้างเล็งแล้วคลิกซ้ายเหวี่ยงเบ็ด รอปลากินแล้วคลิกซ้ายดึงขึ้น จะได้ปลา 3 ชนิด: <strong>Witz Island Dace, Bludgeon และ Astrian Trout</strong></li>
+                        <li><strong>🐟 การถนอมอาหาร:</strong> ปลาดิบเน่าเร็วมาก ต้องนำไปย่างใน <strong>Oven (เตาอบ)</strong> เท่านั้น (ใช้เวลา 1 นาที ต่อ 1 Fiber) จะได้ <em>Grilled Whitefish</em> (ลดหิว 30%, ฮีล 240-360 วินาที)</li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                        2. กฎเหล็กของการทำอาหารและระบบฮีล
+                    </h4>
+                    <ul>
+                        <li><strong>💨 ต้องสร้างปล่องไฟ (Chimney)!:</strong> หากตั้งเตาอบ (Oven) ในบ้านโดยไม่เจาะหลังคาใส่ Chimney ควันพิษจะอบอวลในห้องและลดเลือดผู้เล่นอย่างรวดเร็ว</li>
+                        <li><strong>⏱️ การคำนวณเชื้อเพลิงไม่ให้อาหารไหม้:</strong> 1 Fiber เผาได้ <strong>1 นาที</strong> / 1 Branch เผาได้ <strong>30 วินาที</strong> (เช่น เนื้อหมูป่า/กวางบน Fire Pit ใช้ 4 นาที ให้ใส่ 4 Fiber พอดีเป๊ะ เพื่อรักษาคุณภาพระดับ 3 ดาว)</li>
+                        <li><strong>🛢️ การบรรจุถัง (Barreling):</strong> คราฟต์ถัง <em>Barrel</em> จาก Advanced Workbench นำไปใส่ช่องพิเศษของ <strong>Banquet Table</strong> จะบรรจุอาหารได้ 10 ชิ้นต่อ 1 ถัง เพื่อขนส่งขึ้นเกวียนม้าไปเลี้ยงตัวละครใน Keep</li>
+                        <li><strong>❤️ กลไกการฮีล:</strong> การโดนศัตรูตี <strong>ไม่หยุดการฮีลของอาหาร</strong> ควรกินอาหารก่อนเข้าปะทะเสมอ และสลับประเภทอาหารเพื่อหลบคูลดาวน์</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ชื่อเมนูอาหาร</th>
+                            <th>อุปกรณ์ & เวลาทำ</th>
+                            <th>วัตถุดิบที่ใช้</th>
+                            <th>ลดความหิว</th>
+                            <th>เพิ่ม Max HP</th>
+                            <th>เพิ่ม Max Stamina</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="item-cell">🍓 Bloodberry Field Bar</span></td>
+                            <td>Fire Pit (30 วิ) / Oven (18 วิ)</td>
+                            <td>Berries</td>
+                            <td>-20%</td>
+                            <td>+15%</td>
+                            <td>+25%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🍗 Small Roasted Game</span></td>
+                            <td>Fire Pit (30 วิ) / Oven (18 วิ)</td>
+                            <td>Common Meat (ไก่/กระต่าย/หมาป่า)</td>
+                            <td>-20%</td>
+                            <td>+20%</td>
+                            <td>+10%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🥩 Roasted Game / Hog's Leg</span></td>
+                            <td>Fire Pit (4 นาที) / Hearth (1:15-1:20 นาที)</td>
+                            <td>Deer Meat หรือ Boar Meat</td>
+                            <td>-35%</td>
+                            <td>+35%</td>
+                            <td>+10%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🧆 Pemmican</span></td>
+                            <td>Hearth (45 วิ)</td>
+                            <td>2 Berries + 1 Common Meat</td>
+                            <td>-25%</td>
+                            <td>+25%</td>
+                            <td>+20%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🥬 Boiled Cabbages</span></td>
+                            <td>Hearth (30 วิ)</td>
+                            <td>2 Cabbages + 1 ถังน้ำ</td>
+                            <td>-30%</td>
+                            <td>+25%</td>
+                            <td>+35%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🐟 Grilled Whitefish</span></td>
+                            <td>Oven (1 นาที)</td>
+                            <td>ปลาสด (Dace / Bludgeon / Trout)</td>
+                            <td>-30%</td>
+                            <td>+30%</td>
+                            <td>+30%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🍞 Trencher Bread</span></td>
+                            <td>Oven (1:30 นาที)</td>
+                            <td>2 Flour + 1 ถังน้ำ</td>
+                            <td>-30%</td>
+                            <td>+25%</td>
+                            <td>+35%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🥧 Egg Tart</span></td>
+                            <td>Oven (1:30 นาที)</td>
+                            <td>2 Eggs + 1 Flour + 1 Cabbage</td>
+                            <td>-35%</td>
+                            <td>+30%</td>
+                            <td>+32%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🥟 Meat Pie (Water Pie)</span></td>
+                            <td>Oven (2 นาที)</td>
+                            <td>2 Deer/Boar Meat + 2 Flour + 2 Boiled Cabbages</td>
+                            <td>-32%</td>
+                            <td>+32%</td>
+                            <td>+32%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. COMBAT, RELICS & SIEGE -->
+    <section id="sec-war" class="guide-card featured-new">
+        <div class="section-banner">
+            <svg class="banner-art" viewBox="0 0 1200 130" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bgWar" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#291515"/>
+                        <stop offset="50%" stop-color="#381b1b"/>
+                        <stop offset="100%" stop-color="#1a1111"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="130" fill="url(#bgWar)"/>
+                <!-- Shields & Spears Row -->
+                <g transform="translate(1010, 28)" opacity="0.25">
+                    <path d="M25 10 L45 18 V42 C45 58 25 70 25 70 C25 70 5 58 5 42 V18 L25 10 Z" fill="#a83232" stroke="#f0c987" stroke-width="2"/>
+                    <path d="M75 10 L95 18 V42 C95 58 75 70 75 70 C75 70 55 58 55 42 V18 L75 10 Z" fill="#a83232" stroke="#f0c987" stroke-width="2"/>
+                    <line x1="25" y1="0" x2="25" y2="85" stroke="#f0c987" stroke-width="2.5"/>
+                    <line x1="75" y1="0" x2="75" y2="85" stroke="#f0c987" stroke-width="2.5"/>
+                </g>
+            </svg>
+            <div class="banner-overlay">
+                <div class="section-icon-medallion" style="border-color: #ff9e9e;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ff9e9e" stroke-width="2">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="ep-tag tag-new">หมวดที่ 8 • ระบบการรบ ศึกชิง Relic และสงครามตีปราสาท</span>
+                    <h2>กลไกการต่อสู้ (Stability & Stagger) ศึกชิงวัตถุศักดิ์สิทธิ์ (Relic) และเครื่องทุ่นแรง</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="card-header">
+                <div style="color: var(--text-muted); font-size: 0.92rem;">ยุทธวิธีการรบแนวหน้า การขุดชิงวัตถุศักดิ์สิทธิ์ และการควบคุมเครื่องจักรตีปราสาท</div>
+                <div class="source-links">
+                    <a href="https://www.youtube.com/watch?v=pu788_PJPRw" target="_blank" class="yt-link">▶ Basic Combat</a>
+                    <a href="https://www.youtube.com/watch?v=u3k6wVfEQa8" target="_blank" class="yt-link">▶ Fight for Relics</a>
+                    <a href="https://www.youtube.com/watch?v=knLlHgicAI0" target="_blank" class="yt-link">▶ Siege Guide</a>
+                    <a href="https://www.youtube.com/watch?v=XmmXfb30SuI" target="_blank" class="yt-link">▶ Death & Weapons</a>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>
+                        1. กลไกการดวลพื้นฐาน (Stability & Stamina)
+                    </h4>
+                    <ul>
+                        <li><strong>🛡️ ค่าสมดุล (Stability Bar):</strong> เมื่อยกโล่รับการโจมตี แถบ Stability จะลดลง หากลดจนหมดจะติดสถานะล้ม/เสียหลัก (Knockdown)</li>
+                        <li><strong>⏳ จังหวะชะงักหลังฟัน (5-Second Stagger):</strong> ทุกครั้งที่กดฟันอาวุธ ตัวละครจะติดสถานะเคลื่อนที่ช้าลง 5 วินาที</li>
+                        <li><strong>⚡ ห้ามปล่อย Stamina หมด:</strong> หากค่า Stamina ต่ำเกินไป พลังโจมตีจะถูกลดทอนลงอย่างมาก</li>
+                        <li><strong>⚔️ ท่าโจมตีของดาบ & ข้อจำกัดอาวุธ:</strong> คลิกซ้าย = ฟันปกติ / <kbd>Alt</kbd>+คลิกซ้าย = แทงไว / <kbd>Ctrl</kbd>+คลิกซ้าย = ฟันผ่าบน (ทะลวงการ์ด) <em>*ผู้ที่ใส่เกราะหนัก (Reinforced/Heavy) จะไม่สามารถใช้ธนูได้</em></li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/></svg>
+                        2. ศึกชิงวัตถุศักดิ์สิทธิ์ (Relic Fights) & รางวัลค่าหัว
+                    </h4>
+                    <ul>
+                        <li><strong>⛏️ วิธีขุด Relic:</strong> เมื่อจุด Relic ปรากฏบนแผนที่ ให้พก <strong>Pickaxe (อีเต้อ)</strong> ไปช่วยกันขุดแท่นบูชาจนแตกออกเป็นไห (Jars) แล้วเก็บชิ้นส่วน Relic วิ่งกลับฐาน</li>
+                        <li><strong>💰 ผลตอบแทนมหาศาล:</strong>
+                            <ul>
+                                <li>นำชิ้นส่วน <em>Religious Relic</em> ไปส่งที่ป้ายค่าหัวรับทันที <strong>300 Silver</strong> (และเพิ่มแต้มชนะทางศาสนาให้ฝ่าย)</li>
+                                <li>เก็บ <em>Oath Rings / Trophies</em> จากศพศัตรูที่สังหารได้ ไปส่งป้ายค่าหัวแลกเงินได้เรื่อยๆ</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="#f0c987" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>
+                    <strong>สรุปการควบคุมอาวุธตีปราสาท (Siege) และระบบตาย (Death):</strong>
+                    <br>• <strong>กำแพงโล่ (Shield Wall):</strong> กดคลิกขวาตั้งการ์ด หรือกด <kbd>X</kbd> ยกโล่เหนือหัวกันธนู เมื่อยืนเรียงกันจะได้บัฟ Shield Wall สูงสุด 3 โล่
+                    <br>• <strong>รถกระทุ้ง (Ram) & เครื่องยิงหิน (Catapult):</strong> กด <kbd>Q</kbd> ประจำตำแหน่ง (2-8 คน) กด <kbd>Shift</kbd>+<kbd>W</kbd> พุ่งชน หากต้องการเลี้ยว <em>พลขับครึ่งหนึ่งต้องเดินหน้าและอีกครึ่งเดินถอยหลัง</em> สำหรับ Catapult ให้พลขับหลังขวากด <kbd>R</kbd> หมุนกว้าน → ใส่หิน → พลขับหลังซ้ายคลิกซ้ายยิง
+                    <br>• <strong>การชุบชีวิตและกู้ร่าง:</strong> เมื่อเลือดหมดจะคลานได้ 30 วินาที เพื่อนสามารถใช้ <strong>Bandage</strong> (1 Fiber) ชุบชีวิตได้ หากสลบให้เกิดใหม่แล้ววิ่งมาแบกร่างเดิมกลับไปฝากพักฟื้นใน Keep
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Back to Top Button -->
+<button id="backToTop" title="กลับไปด้านบนสุด" aria-label="กลับไปด้านบนสุด">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+
+<footer>
+    <p>สารานุกรมคู่มือเกม <strong>Anvil Empires (Pre-Alpha 2026)</strong> • รวบรวมและแปลเรียบเรียงจากวิดีโอของช่อง <strong>Freerk Holtes</strong> และ <strong>Hucker's Hideout</strong></p>
+</footer>
+
+<script>
+    // ระบบค้นหาข้อมูลแบบ Real-time
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.guide-card');
+
+    searchInput.addEventListener('input', function(e) {
+        const keyword = e.target.value.toLowerCase().trim();
+
+        cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+            if (text.includes(keyword)) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    });
+
+    // ปุ่มกลับไปบนสุด (Back to Top)
+    const backToTopBtn = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+</body>
+</html>
