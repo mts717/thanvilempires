@@ -655,7 +655,7 @@
 </nav>
 
 <div class="search-wrapper">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาข้อมูลทั้ง 8 หมวด... เช่น เงื่อนไขชนะ, ยศในเมือง, หาเงิน Silver, Rosin Tier 3, หนังหนา, ตกปลา, ปล่องไฟ, Relic, ตีเหล็ก 3 ดาว">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาข้อมูลทั้ง 8 หมวด... เช่น Homestead หาย, ภาษีบ้าน, เงื่อนไขชนะ, ยศในเมือง, หาเงิน Silver, Rosin Tier 3, ตกปลา, Relic, ตีเหล็ก 3 ดาว">
 </div>
 
 <main id="contentContainer">
@@ -820,6 +820,37 @@
                         <li><strong>🛡️ ป้องกันขโมย:</strong> ในเมืองมีผู้เล่นฝ่ายเดียวกันแอบขโมยของหรือเงิน Silver ได้เสมอ ให้กด <strong>Claim for House</strong> ที่พื้นที่ Homestead และตั้งค่าสิทธิ์ประตู/กล่องเป็น <em>Member</em> หรือ <em>Manager</em></li>
                         <li><strong>🐎 การล็อกรถเข็นและม้า:</strong> กด Claim รถเข็นหรือม้าภายในเขตพื้นที่บ้านตัวเอง สิทธิ์การล็อกจะคงอยู่ 15 นาทีหลังลงจากรถ (สามารถคลิกซ้ายที่ปากม้าเพื่อผูกเชือกจูงให้เดินตามได้)</li>
                     </ul>
+                </div>
+            </div>
+
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                การป้องกัน Homestead หาย ภาษี (Taxes) และการแก้ปัญหาบ้านถูกรื้อถอน
+            </h3>
+            <div class="grid-2">
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        สาเหตุหลักที่สร้าง Homestead แล้วหายไป (แม้ของใน Keep ยังอยู่)
+                    </h4>
+                    <ul>
+                        <li><strong>💸 ขาดการจ่ายภาษีจนหมดอายุ (Tax / Upkeep Expiration):</strong> เสาหลัก Homestead (Keystone) จะหักเงิน Silver อัตโนมัติตามรอบเวลา หากเงินในคลังเสาหลักหมดระหว่างออฟไลน์ สิ่งปลูกสร้างทั้งหมดจะสลายหายไปทันทีเพื่อคืนพื้นที่ว่าง</li>
+                        <li><strong>🔨 ถูกรื้อถอนโดยผู้ดูแลเมือง (Dismantled by Thegn / Lord):</strong> หากสร้างบ้านในเขตเมืองโดยไม่ได้กด <em>Claim for House</em> หรือสร้างขวางแนวกำแพง/เส้นทางขนส่ง ยศระดับ Thegn หรือ Lord สามารถรื้อถอนได้</li>
+                        <li><strong>🔄 ย้ายไปสาบานตนกับเมืองอื่น (Switched Town Pledge):</strong> หากเผลอไปกด <em>Pledge to Town</em> ที่เมืองอื่น สิทธิ์ถือครองบ้านในเมืองเดิมจะหลุดทันที</li>
+                        <li><strong>🐺 ถูกศัตรูหรือสัตว์บุกทำลาย (Wild Homestead):</strong> หากสร้างนอกรัศมีเมือง (เกิน 120-125 เมตร) จะไม่มีกำแพงเมืองคุ้มครอง</li>
+                    </ul>
+                </div>
+                <div class="info-box new-box">
+                    <h4>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#9ce0b5" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        วิธีป้องกันไม่ให้บ้านหาย & ทางเลือกประหยัดภาษี
+                    </h4>
+                    <ol>
+                        <li><strong>เช็กสิทธิ์และคุยกับคนในเมือง:</strong> กด <kbd>E</kbd> ที่ Town Center เช็กว่ายังมีชื่อในเมือง และถามจุดสร้างบ้านที่ไม่ขวางผังเมืองใน Town Chat</li>
+                        <li><strong>ล็อกสิทธิ์ตระกูลทันที:</strong> กด <kbd>F2</kbd> สร้างตระกูล (House) → กด <kbd>E</kbd> ที่เสาหลักบ้านแล้วกด <strong>Claim for House</strong> พร้อมตั้งสิทธิ์ประตู/กล่องเป็น <em>Member</em> หรือ <em>Manager</em></li>
+                        <li><strong>เติม Silver สำรองค่าภาษี & ผูกเตียง:</strong> โอน Silver ใส่ไว้ในเมนูเสาหลัก (Keystone) ล่วงหน้าหลายวัน และกด <kbd>E</kbd> ที่เตียง (Bed) กดรูปธงเพื่อผูกจุดเกิด</li>
+                        <li><strong>💡 ทางเลือกสำหรับสายประหยัด:</strong> กด <kbd>Z</kbd> ค้างเพื่อสแกนหา Homestead ของผู้เล่นอื่นที่เปิดให้เช่า กด <kbd>E</kbd> จ่าย Silver เช่าใช้งานโต๊ะคราฟต์ราย <strong>24 ชั่วโมง</strong> โดยไม่ต้องแบกรับภาระภาษีเอง</li>
+                    </ol>
                 </div>
             </div>
 
