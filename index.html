@@ -655,7 +655,7 @@
 </nav>
 
 <div class="search-wrapper">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาข้อมูลทั้ง 8 หมวด... เช่น อาวุธบนหลังม้า, ตารางอาวุธ, ชุดเกราะ, Homestead หาย, ภาษีบ้าน, Rosin Tier 3, ตกปลา, Relic, ตีเหล็ก 3 ดาว">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาข้อมูลทั้ง 8 หมวด... เช่น ท่าโจมตี, อาวุธบนหลังม้า, ตารางอาวุธ, ชุดเกราะ, Homestead หาย, ภาษีบ้าน, Rosin Tier 3, ตกปลา, Relic">
 </div>
 
 <main id="contentContainer">
@@ -1618,6 +1618,102 @@
                             <td><span class="item-cell">🛡️ เกราะหนัก (Heavy / Plate & Reinforced)</span></td>
                             <td>ป้องกันดาบและธนูสูงสุด • หนักมาก กิน Stamina สูง</td>
                             <td><strong>ห้ามใช้ธนู</strong> • เดินช้า แพ้ทางหน้าไม้ระยะใกล้และค้อนศึก เหมาะกับแนวหน้าถือโล่ (Tank)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>
+                5. ตารางท่าโจมตี ปุ่มกด และฟังก์ชันพิเศษ (Attack Functions) ของแต่ละอาวุธ
+            </h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ประเภทอาวุธ / โล่</th>
+                            <th>ปุ่มกด / การสลับโหมด</th>
+                            <th>ชื่อท่าโจมตี / ฟังก์ชัน (Attack Function)</th>
+                            <th>ลักษณะการทำงานและจุดเด่นในการใช้งาน</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="item-cell">⚔️ ดาบมือเดียว (Shortsword)</span></td>
+                            <td>
+                                • <kbd>คลิกซ้าย</kbd><br>
+                                • <kbd>Alt</kbd> + <kbd>คลิกซ้าย</kbd><br>
+                                • <kbd>Ctrl</kbd> + <kbd>คลิกซ้าย</kbd><br>
+                                • กด <kbd>C</kbd> <em>(บางเวอร์ชัน)</em>
+                            </td>
+                            <td>
+                                • <strong>Normal Swing</strong> (ฟันปกติ)<br>
+                                • <strong>Stab Attack</strong> (แทงตรง)<br>
+                                • <strong>Overhead Chop</strong> (ฟันผ่าบน)<br>
+                                • <strong>Swipe ↔ Thrust</strong>
+                            </td>
+                            <td>
+                                • <strong>ฟันปกติ:</strong> สมดุลทั้งความเร็วและดาเมจ<br>
+                                • <strong>แทงตรง:</strong> ออกท่าเร็วที่สุดในบรรดาท่าของดาบ แต่ดาเมจเบากว่า<br>
+                                • <strong>ฟันผ่าบน:</strong> ออกท่าช้าที่สุด แต่ทะลวงการป้องกัน (Guard) ได้ดีมาก
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🗡️ หอก (Spear)</span></td>
+                            <td>
+                                • <kbd>คลิกซ้าย</kbd> (โหมดปกติ)<br>
+                                • กด <kbd>C</kbd> → <kbd>คลิกขวาค้าง</kbd> + <kbd>คลิกซ้าย</kbd>
+                            </td>
+                            <td>
+                                • <strong>Standard Thrust</strong> (แทงประชิด)<br>
+                                • <strong>Throwing Mode</strong> (โหมดปาหอก)
+                            </td>
+                            <td>
+                                • <strong>แทงประชิด:</strong> ใช้แทงลอดช่องกำแพงโล่หรือหยุดการชาร์จของทหารม้า<br>
+                                • <strong>ปาหอก:</strong> แสดงเส้นวิถีโค้ง (Throwing Arc) เพื่อปาโจมตีระยะไกล (เก็บหอกคืนจากพื้นได้ กด <kbd>Left Alt</kbd> เพื่อไฮไลต์)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🪓 ขวานขว้าง (Throwing Axe)</span></td>
+                            <td>
+                                • ถือมือซ้าย (<kbd>F</kbd>) → <kbd>คลิกขวาค้าง</kbd> + <kbd>คลิกซ้าย</kbd>
+                            </td>
+                            <td>
+                                • <strong>Off-hand Ranged Throw</strong> (ปาขวานด้วยมือซ้าย)
+                            </td>
+                            <td>
+                                • ถือขวานขว้างไว้ในช่องมือซ้ายแทนโล่ ใช้คู่กับดาบมือขวาเพื่อปาใส่ศัตรูที่หันหลังวิ่งหนีได้ทันที
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🏹 ธนู / หน้าไม้ (Bow / Crossbow)</span></td>
+                            <td>
+                                • <kbd>คลิกขวาค้าง</kbd> + <kbd>คลิกซ้าย</kbd><br>
+                                • กด <kbd>C</kbd> สลับโหมดยิง
+                            </td>
+                            <td>
+                                • <strong>Direct Fire</strong> (ยิงวิถีตรง)<br>
+                                • <strong>Arched / Parabolic Fire</strong> (ยิงวิถีโค้ง)
+                            </td>
+                            <td>
+                                • <strong>วิถีตรง:</strong> รอวงกลมครึ่งวงกลม (Semicircle) บีบแคบลงเพื่อเพิ่มความแม่นยำสูงสุด<br>
+                                • <strong>วิถีโค้ง:</strong> เปลี่ยนวิถีลูกธนูเป็นเส้นโค้งพาราโบลาสำหรับยิงข้ามกำแพงเมือง (ระยะยิงสั้นลงและกลุ่มกระสุนกว้างขึ้น)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="item-cell">🛡️ โล่ป้องกัน (Shield)</span></td>
+                            <td>
+                                • ถือมือซ้าย (<kbd>F</kbd>) → <kbd>คลิกขวาค้าง</kbd><br>
+                                • กด <kbd>X</kbd> → <kbd>คลิกขวาค้าง</kbd>
+                            </td>
+                            <td>
+                                • <strong>Standard Guard</strong> (ตั้งการ์ดด้านหน้า)<br>
+                                • <strong>Overhead Guard</strong> (ยกโล่เหนือศีรษะ)
+                            </td>
+                            <td>
+                                • <strong>ตั้งการ์ด:</strong> ป้องกันการโจมตีประชิดและธนูด้านหน้า (เมื่อยืนเรียงกันจะได้โบนัส <strong>Shield Wall</strong> สูงสุด 3 โล่)<br>
+                                • <strong>ยกโล่เหนือหัว:</strong> ป้องกันลูกธนูหรือหินที่ยิงย้อยลงมาจากที่สูง/กำแพงเมือง
+                            </td>
                         </tr>
                     </tbody>
                 </table>
